@@ -41,25 +41,25 @@ class BSR_Hero_Section {
                     'image' => $atts['product_image'],
                     'title' => $atts['product_title'],
                     'price' => $atts['product_price'],
-                    'url' => 'https://cornflowerblue-monkey-838717.hostingersite.com/product/luxoya-slim'
+                    'url' => 'https://beautyshoprio.sk/product/luxoya-slim'
                 ),
                 array(
                     'image' => BSR_PLUGIN_URL . 'assets/images/life-color-plus.png',
                     'title' => 'FarmaVita Life Color Plus Profesionálna Krémová farba na vlasy',
                     'price' => '3.46€',
-                    'url' => 'https://cornflowerblue-monkey-838717.hostingersite.com/product/farmavita-life-color-plus'
+                    'url' => 'https://beautyshoprio.sk/product/farmavita-life-color-plus'
                 ),
                 array(
                     'image' => BSR_PLUGIN_URL . 'assets/images/Ilcsi801.png',
                     'title' => 'Ichtiolový korektor GOLD 12ml',
                     'price' => '10.71€',
-                    'url' => 'https://cornflowerblue-monkey-838717.hostingersite.com/product/ichtiolovy-korektor-gold-12ml'
+                    'url' => 'https://beautyshoprio.sk/product/ichtiolovy-korektor-gold-12ml'
                 ),
                 array(
                     'image' => BSR_PLUGIN_URL . 'assets/images/Luxlash.png',
                     'title' => 'LuXLash Camellia Lashes B/hrúbka 0,05',
                     'price' => '17.82€',
-                    'url' => 'https://cornflowerblue-monkey-838717.hostingersite.com/product/luxlash-camellia-lashes-bhrubka-005'
+                    'url' => 'https://beautyshoprio.sk/product/luxlash-camellia-lashes-bhrubka-005'
                 )
             );
         }

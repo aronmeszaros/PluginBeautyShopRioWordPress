@@ -24,9 +24,9 @@ class BSR_Values_Section {
 
         $defaults = array(
             'model_image'  => $default_model,
-            'title'        => 'Starostlivosť o pleť pomocou prípravkov vyrobených z prírodných látok',
-            'organic_text' => 'Zabezpečte každého produktu do poprednej linka prvky používané v prirodzene látky a prírody.',
-            'usage_text'   => 'Zabezpečte každého produktu do poprednej linka prvky používané v prirodzene látky a prírody.'
+            'title'        => 'Tvoja každodenná dávka krásy',
+            'organic_text' => 'Naše produkty sú plné energie rastlín, kvetov a ovocia, ktoré ti prinesú prirodzený pocit sviežosti a harmónie. Dopraj svojej pleti starostlivosť, ktorá je jemná, účinná a šetrná k prírode.',
+            'usage_text'   => 'Nemusíš čakať na špeciálne príležitosti. Dopraj si pocit elegancie a sebavedomia aj v bežný deň vďaka produktom, ktoré prinášajú luxusný zážitok bez prehnanej ceny.'
         );
 
         // Merge, but keep defaults when incoming values are empty ("")
@@ -46,15 +46,15 @@ class BSR_Values_Section {
                         <div class="bsr-value-item">
                             <div class="bsr-value-icon">🌿</div>
                             <div class="bsr-value-content">
-                                <h3>Organické</h3>
+                                <h3>Blízkosť prírody</h3>
                                 <p><?php echo esc_html($atts['organic_text']); ?></p>
                             </div>
                         </div>
                         
                         <div class="bsr-value-item">
-                            <div class="bsr-value-icon">⏱</div>
+                            <div class="bsr-value-icon">✨</div>
                             <div class="bsr-value-content">
-                                <h3>Ľahké používanie</h3>
+                                <h3>Malý dotyk luxusu každý deň</h3>
                                 <p><?php echo esc_html($atts['usage_text']); ?></p>
                             </div>
                         </div>
