@@ -21,8 +21,8 @@ class BSR_Hero_Section {
     public function render($atts) {
         $atts = shortcode_atts(array(
             'product_image' => BSR_PLUGIN_URL . 'assets/images/SlimControl.png',
-            'product_title' => 'Vlákninový nápojový prášok s glukomanánom na chudnutie',
-            'product_price' => '20.33€',
+            'product_title' => 'Nápojový prášok s glukomanánom na chudnutie',
+            'product_price' => '25.00€',
             'shop_url' => '/shop',
             'featured_products' => '', // JSON array of featured products
             'current_index' => 0
@@ -45,20 +45,20 @@ class BSR_Hero_Section {
                 ),
                 array(
                     'image' => BSR_PLUGIN_URL . 'assets/images/life-color-plus.png',
-                    'title' => 'FarmaVita Life Color Plus Profesionálna Krémová farba na vlasy',
-                    'price' => '3.46€',
+                    'title' => 'Profesionálna Krémová farba na vlasy',
+                    'price' => '4.26€',
                     'url' => 'https://beautyshoprio.sk/product/farmavita-life-color-plus'
                 ),
                 array(
                     'image' => BSR_PLUGIN_URL . 'assets/images/Ilcsi801.png',
                     'title' => 'Ichtiolový korektor GOLD 12ml',
-                    'price' => '10.71€',
+                    'price' => '13.17€',
                     'url' => 'https://beautyshoprio.sk/product/ichtiolovy-korektor-gold-12ml'
                 ),
                 array(
                     'image' => BSR_PLUGIN_URL . 'assets/images/Luxlash.png',
                     'title' => 'LuXLash Camellia Lashes B/hrúbka 0,05',
-                    'price' => '17.82€',
+                    'price' => '21.92€',
                     'url' => 'https://beautyshoprio.sk/product/luxlash-camellia-lashes-bhrubka-005'
                 )
             );

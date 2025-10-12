@@ -144,6 +144,11 @@
     text-align: center;
 }
 
+.bsr-featured-product h3{
+    font-size: 28px !important;
+    font-weight: 400 !important;
+}
+
 .bsr-product-image-container {
     margin-bottom: 30px;
     display: flex;
@@ -369,7 +374,7 @@
 }
 
 /* Mobile/Tablet Layout */
-@media (max-width: 1024px) {
+@media (max-width: 921px) {
     .bsr-hero-desktop {
         display: none;
     }
