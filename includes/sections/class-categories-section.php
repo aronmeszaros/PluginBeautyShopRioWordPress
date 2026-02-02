@@ -287,13 +287,13 @@ class BSR_Categories_Section {
      */
     public function render($atts) {
         $atts = shortcode_atts(array(
-            'title' => 'Objavte podľa kategórie',
-            'tab1_text' => 'Značky',
-            'tab2_text' => 'Typy produktov',
-            'button_text' => 'K produktom',
-            'read_more_text' => 'Viac o značke',
-            'read_less_text' => 'Menej',
-            'load_more_text' => 'Načítať viac',
+            'title' => 'Fedezze fel kínálatunkat',
+            'tab1_text' => 'Márkák',
+            'tab2_text' => 'Terméktípusok',
+            'button_text' => 'Katalógus megtekintése',
+            'read_more_text' => 'Bővebben',
+            'read_less_text' => 'Kevesebb',
+            'load_more_text' => 'További kategóriák betöltése',
             'items_per_page' => 9,
         ), $atts);
         
@@ -378,7 +378,7 @@ class BSR_Categories_Section {
                             <?php endforeach; ?>
                         <?php else: ?>
                             <div class="bsr-empty-state">
-                                <p>Žiadne značky nie sú momentálne k dispozícii.</p>
+                                <p>Jelenleg nincsenek elérhető márkák.</p>
                             </div>
                         <?php endif; ?>
                         

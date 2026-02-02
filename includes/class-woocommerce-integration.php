@@ -135,11 +135,11 @@ class BSR_WooCommerce_Integration {
         ?>
         <section class="bsr-categories">
             <div class="bsr-container">
-                <h2>Objavte podľa kategórie</h2>
+                <h2>Fedezze fel kategóriák szerint</h2>
                 
                 <div class="bsr-categories-layout">
                     <div class="bsr-categories-sidebar">
-                        <h3>Kategórie ↓</h3>
+                        <h3>Kategóriák ↓</h3>
                         <ul class="bsr-brand-list">
                             <?php foreach ($categories as $index => $category): ?>
                                 <li>
@@ -152,10 +152,10 @@ class BSR_WooCommerce_Integration {
                         </ul>
                         
                         <div class="bsr-product-types">
-                            <h3><a href="<?php echo wc_get_page_permalink('shop'); ?>">Všetky produkty →</a></h3>
+                            <h3><a href="<?php echo wc_get_page_permalink('shop'); ?>">Összes termék →</a></h3>
                         </div>
                         
-                        <a href="<?php echo wc_get_page_permalink('shop'); ?>" class="bsr-all-categories">Všetky kategórie</a>
+                        <a href="<?php echo wc_get_page_permalink('shop'); ?>" class="bsr-all-categories">Összes kategória</a>
                     </div>
                     
                     <div class="bsr-categories-grid">

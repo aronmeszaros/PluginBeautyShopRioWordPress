@@ -96,12 +96,12 @@ class BSR_Ajax_Handlers {
                     do_action('bsr_newsletter_resubscribe', $email);
                     
                     wp_send_json_success(array(
-                        'message' => 'Úspešne ste sa znovu prihlásili na odber noviniek!'
+                        'message' => 'Sikeresen újra feliratkozott a hírlevélre!'
                     ));
                 }
             } else {
                 wp_send_json_error(array(
-                    'message' => 'Tento email je už prihlásený na odber',
+                    'message' => 'Ez az e-mail cím már fel van iratkozva',
                     'code' => 'already_subscribed'
                 ));
             }
@@ -121,7 +121,7 @@ class BSR_Ajax_Handlers {
         
         if ($result === false) {
             wp_send_json_error(array(
-                'message' => 'Chyba pri ukladaní prihlásenia',
+                'message' => 'Hiba a feliratkozás mentésekor',
                 'code' => 'database_error'
             ));
         }
@@ -133,7 +133,7 @@ class BSR_Ajax_Handlers {
         do_action('bsr_newsletter_signup', $email, $source);
         
         wp_send_json_success(array(
-            'message' => 'Úspešne ste sa prihlásili na odber noviniek!',
+            'message' => 'Sikeresen feliratkozott a hírlevélre!',
             'email_sent' => $email_sent
         ));
     }
@@ -153,7 +153,7 @@ class BSR_Ajax_Handlers {
         
         if (!is_email($email)) {
             wp_send_json_error(array(
-                'message' => 'Neplatná emailová adresa',
+                'message' => 'Érvénytelen e-mail cím',
                 'code' => 'invalid_email'
             ));
         }
@@ -171,7 +171,7 @@ class BSR_Ajax_Handlers {
         
         if ($result === false) {
             wp_send_json_error(array(
-                'message' => 'Chyba pri odhlasovaní',
+                'message' => 'Hiba a leiratkozáskor',
                 'code' => 'database_error'
             ));
         }
@@ -179,7 +179,7 @@ class BSR_Ajax_Handlers {
         do_action('bsr_newsletter_unsubscribe', $email);
         
         wp_send_json_success(array(
-            'message' => 'Úspešne ste sa odhlásili z odberu noviniek'
+            'message' => 'Sikeresen leiratkozott a hírlevélről'
         ));
     }
     
@@ -572,9 +572,9 @@ class BSR_Ajax_Handlers {
      * Send welcome email to new subscriber
      */
     private function send_welcome_email($email) {
-        $subject = get_option('bsr_welcome_email_subject', 'Vitajte v Beauty Shop Rio!');
+        $subject = get_option('bsr_welcome_email_subject', 'Üdvözöljük a Beauty Shop Rio-ban!');
         $message = get_option('bsr_welcome_email_message', 
-            'Ďakujeme za prihlásenie sa na odber noviniek. Budete dostávať informácie o nových produktoch a špeciálnych ponukách.'
+            'Köszönjük, hogy feliratkozott a hírlevélre. Információkat fog kapni az új termékekről és különleges ajánlatokról.'
         );
         
         $headers = array('Content-Type: text/html; charset=UTF-8');

@@ -20,8 +20,8 @@ class BSR_Newsletter_Form {
     
     public function render($atts) {
         $atts = shortcode_atts(array(
-            'placeholder' => __('Váš email', 'beauty-shop-rio'),
-            'button_text' => __('Poslať', 'beauty-shop-rio'),
+            'placeholder' => __('E-mail cím', 'beauty-shop-rio'),
+            'button_text' => __('Küldés', 'beauty-shop-rio'),
             'show_messages' => 'true'
         ), $atts);
         
@@ -35,10 +35,10 @@ class BSR_Newsletter_Form {
         <?php if ($atts['show_messages'] === 'true'): ?>
         <div class="bsr-form-messages" style="display: none;">
             <div class="bsr-success-message" style="display: none;">
-                <?php _e('✅ Ďakujeme! Úspešne ste sa prihlásili na odber noviniek.', 'beauty-shop-rio'); ?>
+                <?php _e('✅ Köszönjük! Sikeresen feliratkozott a hírlevélre.', 'beauty-shop-rio'); ?>
             </div>
             <div class="bsr-error-message" style="display: none;">
-                <?php _e('❌ <span class="bsr-error-text">Chyba pri prihlasovaní.</span>', 'beauty-shop-rio'); ?>
+                <?php _e('❌ <span class="bsr-error-text">Hiba a feliratkozáskor.</span>', 'beauty-shop-rio'); ?>
             </div>
         </div>
         <?php endif; ?>

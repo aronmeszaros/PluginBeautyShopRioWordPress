@@ -21,8 +21,8 @@ class BSR_Newsletter_Section {
     public function render($atts) {
         $atts = shortcode_atts(array(
             'product_image' => BSR_PLUGIN_URL . 'assets/images/newsletter.png',
-            'title' => 'Prihlaste sa na odber noviniek',
-            'description' => 'Zadajte svoju e-mailovú adresu a buďte medzi prvými, ktorí dostanú informácie o zľavách a novinkách.',
+            'title' => 'Iratkozzon fel a hírlevélre',
+            'description' => 'Adja meg e-mail címét, és legyen az elsők között, akik értesülnek a kedvezményekről és újdonságokról.',
             'show_form' => 'true'
         ), $atts);
         
@@ -48,16 +48,16 @@ class BSR_Newsletter_Section {
                         
                         <?php if ($atts['show_form'] === 'true'): ?>
                         <form class="bsr-signup-form" data-bsr-newsletter-form>
-                            <input type="email" placeholder="Váš email" class="bsr-email-input" required>
-                            <button type="submit" class="bsr-submit-btn">Poslať</button>
+                            <input type="email" placeholder="E-mail cím" class="bsr-email-input" required>
+                            <button type="submit" class="bsr-submit-btn">Küldés</button>
                         </form>
                         
                         <div class="bsr-form-messages" style="display: none;">
                             <div class="bsr-success-message" style="display: none;">
-                                ✅ Ďakujeme! Úspešne ste sa prihlásili na odber noviniek.
+                                ✅ Köszönjük! Sikeresen feliratkozott a hírlevélre.
                             </div>
                             <div class="bsr-error-message" style="display: none;">
-                                ❌ <span class="bsr-error-text">Chyba pri prihlasovaní.</span>
+                                ❌ <span class="bsr-error-text">Hiba a feliratkozáskor.</span>
                             </div>
                         </div>
                         <?php endif; ?>

@@ -158,10 +158,10 @@ class BSR_Assets_Manager {
                 wp_localize_script('bsr-categories', 'bsr_categories', array(
                     'ajax_url' => admin_url('admin-ajax.php'),
                     'nonce' => wp_create_nonce('bsr_categories_nonce'),
-                    'loading_text' => __('Načítava sa...', 'beauty-shop-rio'),
-                    'error_text' => __('Nastala chyba pri načítavaní.', 'beauty-shop-rio'),
-                    'no_brands_text' => __('Žiadne značky nie sú momentálne k dispozícii.', 'beauty-shop-rio'),
-                    'no_categories_text' => __('Žiadne kategórie produktov nie sú momentálne k dispozícii.', 'beauty-shop-rio')
+                    'loading_text' => __('Betöltés...', 'beauty-shop-rio'),
+                    'error_text' => __('Hiba történt a betöltéskor.', 'beauty-shop-rio'),
+                    'no_brands_text' => __('Jelenleg nincsenek elérhető márkák.', 'beauty-shop-rio'),
+                    'no_categories_text' => __('Jelenleg nincsenek elérhető termékkategóriák.', 'beauty-shop-rio')
                 ));
                 break;
             
