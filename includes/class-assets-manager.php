@@ -84,6 +84,7 @@ class BSR_Assets_Manager {
         
         // Check for newsletter section
         if (has_shortcode($content, 'bsr_newsletter') || 
+            has_shortcode($content, 'bsr_newsletter_form') || 
             has_shortcode($content, 'bsr_full_page')) {
             $this->enqueue_section_style('newsletter');
         }
@@ -196,7 +197,7 @@ class BSR_Assets_Manager {
         
         $shortcodes = array(
             'bsr_hero', 'bsr_values', 'bsr_categories', 
-            'bsr_newsletter', 'bsr_footer', 'bsr_full_page',
+            'bsr_newsletter', 'bsr_newsletter_form', 'bsr_footer', 'bsr_full_page',
             'bsr_woo_hero', 'bsr_woo_categories'
         );
         

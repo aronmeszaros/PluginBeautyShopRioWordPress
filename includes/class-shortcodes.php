@@ -28,6 +28,7 @@ class BSR_Shortcodes {
         add_shortcode('bsr_values', array($this, 'values_shortcode'));
         add_shortcode('bsr_categories', array($this, 'categories_shortcode'));
         add_shortcode('bsr_newsletter', array($this, 'newsletter_shortcode'));
+        add_shortcode('bsr_newsletter_form', array($this, 'newsletter_form_shortcode'));
         add_shortcode('bsr_footer', array($this, 'footer_shortcode'));
         add_shortcode('bsr_full_page', array($this, 'full_page_shortcode'));
     }
@@ -46,6 +47,10 @@ class BSR_Shortcodes {
     
     public function newsletter_shortcode($atts) {
         return BSR_Newsletter_Section::get_instance()->render($atts);
+    }
+    
+    public function newsletter_form_shortcode($atts) {
+        return BSR_Newsletter_Form::get_instance()->render($atts);
     }
     
     public function footer_shortcode($atts) {

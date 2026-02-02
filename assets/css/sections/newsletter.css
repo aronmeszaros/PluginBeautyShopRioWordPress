@@ -70,9 +70,9 @@
 }
 
 .bsr-signup-form {
-    display: flex;
-    gap: 15px;
-    max-width: 400px;
+    display: flex !important;
+    gap: 15px !important;
+    /*max-width: 400px !important;*/
 }
 
 /* Form Messages */

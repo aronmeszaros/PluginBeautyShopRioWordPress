@@ -59,6 +59,7 @@ class BeautyShopRioMain {
         require_once BSR_PLUGIN_PATH . 'includes/sections/class-values-section.php';
         require_once BSR_PLUGIN_PATH . 'includes/sections/class-categories-section.php';
         require_once BSR_PLUGIN_PATH . 'includes/sections/class-newsletter-section.php';
+        require_once BSR_PLUGIN_PATH . 'includes/sections/class-newsletter-form.php';
         require_once BSR_PLUGIN_PATH . 'includes/sections/class-footer-section.php';
         
         // WooCommerce integration (only if WooCommerce is active)
@@ -83,6 +84,7 @@ class BeautyShopRioMain {
         BSR_Values_Section::get_instance();
         BSR_Categories_Section::get_instance();
         BSR_Newsletter_Section::get_instance();
+        BSR_Newsletter_Form::get_instance();
         BSR_Footer_Section::get_instance();
         
         // Initialize WooCommerce integration if available

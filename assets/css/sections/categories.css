@@ -5,7 +5,7 @@
 
 /* Categories Section Base */
 .bsr-categories-section {
-    padding: 60px 0;
+    padding: 60px 20px;
     background: linear-gradient(227deg, var(--bsr-mint) 0%, #A8C8BB 100%);
 }
 
