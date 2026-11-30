@@ -42,6 +42,13 @@
             if (this.elements.section.length === 0) {
                 return; // No categories section on this page
             }
+
+            // Elementor calls init once per widget; bind events only once,
+            // otherwise every Load More click fires one request per binding.
+            if (this.initialized) {
+                return;
+            }
+            this.initialized = true;
             
             this.elements.tabButtons = $('.bsr-tab-button');
             this.elements.brandsGrid = $('#bsr-brands-grid');
