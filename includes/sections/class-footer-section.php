@@ -47,13 +47,13 @@ class BSR_Footer_Section {
                     <div class="bsr-footer-links">
                         <?php if ($atts['show_links'] === 'true'): ?>
                         <div class="bsr-footer-col">
-                            <h4>Pre partnerov</h4>
+                            <h4>Partnereinknek</h4>
                             <ul>
-                                <li><a href="#">Reklamácie</a></li>
-                                <li><a href="#">Doprava</a></li>
-                                <li><a href="#">Ochrana osobných údajov</a></li>
-                                <li><a href="#">Obchodné podmienky</a></li>
-                                <li><a href="#">O nás</a></li>
+                                <li><a href="#">Reklamáció</a></li>
+                                <li><a href="#">Szállítás</a></li>
+                                <li><a href="#">Adatvédelem</a></li>
+                                <li><a href="#">Általános szerződési feltételek</a></li>
+                                <li><a href="#">Rólunk</a></li>
                             </ul>
                         </div>
                         <?php endif; ?>

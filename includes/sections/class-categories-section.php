@@ -308,7 +308,8 @@ class BSR_Categories_Section {
             'nonce' => wp_create_nonce('bsr_categories_nonce'),
             'plugin_url' => BSR_PLUGIN_URL,
             'items_per_page' => intval($atts['items_per_page']),
-            'load_more_text' => $atts['load_more_text']
+            'load_more_text' => $atts['load_more_text'],
+            'button_text' => $atts['button_text']
         ));
         
         ob_start();

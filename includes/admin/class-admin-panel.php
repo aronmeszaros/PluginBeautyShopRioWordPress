@@ -72,6 +72,11 @@ class BSR_Admin_Panel {
         register_setting('bsr_settings_group', 'bsr_newsletter_enabled');
         register_setting('bsr_settings_group', 'bsr_welcome_email_subject');
         register_setting('bsr_settings_group', 'bsr_welcome_email_message');
+        register_setting('bsr_settings_group', 'bsr_newsletter_webhook_enabled');
+        register_setting('bsr_settings_group', 'bsr_newsletter_webhook_url');
+        register_setting('bsr_settings_group', 'bsr_newsletter_webhook_secret');
+        register_setting('bsr_settings_group', 'bsr_newsletter_default_source');
+        register_setting('bsr_settings_group', 'bsr_newsletter_default_campaign');
     }
     
     public function enqueue_admin_scripts($hook) {
@@ -214,6 +219,11 @@ class BSR_Admin_Panel {
             update_option('bsr_newsletter_enabled', isset($_POST['bsr_newsletter_enabled']));
             update_option('bsr_welcome_email_subject', sanitize_text_field($_POST['bsr_welcome_email_subject']));
             update_option('bsr_welcome_email_message', wp_kses_post($_POST['bsr_welcome_email_message']));
+            update_option('bsr_newsletter_webhook_enabled', isset($_POST['bsr_newsletter_webhook_enabled']));
+            update_option('bsr_newsletter_webhook_url', esc_url_raw($_POST['bsr_newsletter_webhook_url']));
+            update_option('bsr_newsletter_webhook_secret', sanitize_text_field($_POST['bsr_newsletter_webhook_secret']));
+            update_option('bsr_newsletter_default_source', sanitize_text_field($_POST['bsr_newsletter_default_source']));
+            update_option('bsr_newsletter_default_campaign', sanitize_text_field($_POST['bsr_newsletter_default_campaign']));
             
             echo '<div class="notice notice-success"><p>Settings saved!</p></div>';
         }
@@ -228,6 +238,11 @@ class BSR_Admin_Panel {
         $newsletter_enabled = get_option('bsr_newsletter_enabled', true);
         $welcome_subject = get_option('bsr_welcome_email_subject', 'Welcome to Beauty Shop Rio Newsletter!');
         $welcome_message = get_option('bsr_welcome_email_message', 'Thank you for subscribing to our newsletter.');
+        $webhook_enabled = (bool) get_option('bsr_newsletter_webhook_enabled', false);
+        $webhook_url = get_option('bsr_newsletter_webhook_url', '');
+        $webhook_secret = get_option('bsr_newsletter_webhook_secret', '');
+        $default_source = get_option('bsr_newsletter_default_source', 'website');
+        $default_campaign = get_option('bsr_newsletter_default_campaign', 'newsletter_main');
         ?>
         <div class="wrap">
             <h1>Beauty Shop Rio Settings</h1>
@@ -282,6 +297,23 @@ class BSR_Admin_Panel {
                         <th scope="row">Welcome Email Message</th>
                         <td>
                             <textarea name="bsr_welcome_email_message" rows="5" class="large-text"><?php echo esc_textarea($welcome_message); ?></textarea>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">n8n Webhook</th>
+                        <td>
+                            <label>
+                                <input type="checkbox" name="bsr_newsletter_webhook_enabled" <?php checked($webhook_enabled); ?>>
+                                Send newsletter events to webhook
+                            </label>
+                            <p class="description">When enabled, subscribe/resubscribe/unsubscribe events are sent to your n8n webhook URL.</p>
+                            <input type="url" name="bsr_newsletter_webhook_url" value="<?php echo esc_attr($webhook_url); ?>" class="regular-text" placeholder="https://your-n8n-domain/webhook/..." style="min-width:420px;">
+                            <p class="description" style="margin-top:8px;">Optional secret header sent as X-BSR-Webhook-Secret.</p>
+                            <input type="text" name="bsr_newsletter_webhook_secret" value="<?php echo esc_attr($webhook_secret); ?>" class="regular-text" placeholder="your-shared-secret">
+                            <p class="description" style="margin-top:8px;">Default tagging values for n8n.</p>
+                            <input type="text" name="bsr_newsletter_default_source" value="<?php echo esc_attr($default_source); ?>" class="regular-text" placeholder="website" style="max-width:280px; margin-right:10px;">
+                            <input type="text" name="bsr_newsletter_default_campaign" value="<?php echo esc_attr($default_campaign); ?>" class="regular-text" placeholder="newsletter_main" style="max-width:280px;">
                         </td>
                     </tr>
                 </table>

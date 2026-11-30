@@ -23,7 +23,9 @@ class BSR_Newsletter_Section {
             'product_image' => BSR_PLUGIN_URL . 'assets/images/newsletter.png',
             'title' => 'Iratkozzon fel a hírlevélre',
             'description' => 'Adja meg e-mail címét, és legyen az elsők között, akik értesülnek a kedvezményekről és újdonságokról.',
-            'show_form' => 'true'
+            'show_form' => 'true',
+            'source' => get_option('bsr_newsletter_default_source', 'website'),
+            'campaign' => get_option('bsr_newsletter_default_campaign', '')
         ), $atts);
         
         ob_start();
@@ -47,7 +49,7 @@ class BSR_Newsletter_Section {
                         <p><?php echo esc_html($atts['description']); ?></p>
                         
                         <?php if ($atts['show_form'] === 'true'): ?>
-                        <form class="bsr-signup-form" data-bsr-newsletter-form>
+                        <form class="bsr-signup-form" data-bsr-newsletter-form data-source="<?php echo esc_attr($atts['source']); ?>" data-campaign="<?php echo esc_attr($atts['campaign']); ?>">
                             <input type="email" placeholder="E-mail cím" class="bsr-email-input" required>
                             <button type="submit" class="bsr-submit-btn">Küldés</button>
                         </form>

@@ -144,6 +144,11 @@ class BeautyShopRioMain {
                 'text_dark' => '#2D2D2D'
             ),
             'bsr_newsletter_enabled' => true,
+            'bsr_newsletter_webhook_enabled' => false,
+            'bsr_newsletter_webhook_url' => '',
+            'bsr_newsletter_webhook_secret' => '',
+            'bsr_newsletter_default_source' => 'website',
+            'bsr_newsletter_default_campaign' => 'newsletter_main',
             'bsr_woo_integration' => class_exists('WooCommerce')
         );
         

@@ -48,23 +48,113 @@
             const $email = $form.find('.bsr-email-input');
             const $button = $form.find('.bsr-submit-btn');
             const email = $email.val().trim();
+            const source = getNewsletterSource($form);
+            const campaign = getNewsletterCampaign($form);
+            const originalButtonText = $button.data('original-text') || $button.text();
+            const hasFormMessages = $form.next('.bsr-form-messages').length > 0;
+
+            $button.data('original-text', originalButtonText);
             
             // Basic email validation
             if (!isValidEmail(email)) {
-                showNotification('Prosím zadajte platnú emailovú adresu', 'error');
+                showNewsletterMessage($form, 'Kérjük, adjon meg egy érvényes e-mail címet.', 'error', hasFormMessages);
                 $email.focus();
                 return;
             }
+
+            const ajaxUrl = (typeof bsr_ajax !== 'undefined' && bsr_ajax.ajax_url)
+                ? bsr_ajax.ajax_url
+                : '/wp-admin/admin-ajax.php';
+            const nonce = (typeof bsr_ajax !== 'undefined' && bsr_ajax.nonce)
+                ? bsr_ajax.nonce
+                : '';
             
-            // Simulate form submission
-            $button.prop('disabled', true).text('Odosielanie...');
-            
-            setTimeout(function() {
-                showNotification('Ďakujeme! Úspešne ste sa prihlásili na odber noviniek.', 'success');
-                $email.val('');
-                $button.prop('disabled', false).text('Poslať');
-            }, 1500);
+            $button.prop('disabled', true).text('Küldés...');
+
+            const requestData = {
+                action: 'bsr_newsletter_signup',
+                email: email,
+                source: source,
+                campaign: campaign
+            };
+
+            if (nonce) {
+                requestData.nonce = nonce;
+            }
+
+            $.ajax({
+                url: ajaxUrl,
+                type: 'POST',
+                dataType: 'json',
+                data: requestData
+            })
+                .done(function(response) {
+                    if (response && response.success) {
+                        const successText = response.data && response.data.message
+                            ? response.data.message
+                            : 'Köszönjük! Sikeresen feliratkozott a hírlevélre.';
+
+                        showNewsletterMessage($form, successText, 'success', hasFormMessages);
+                        $email.val('');
+                    } else {
+                        const errorText = response && response.data && response.data.message
+                            ? response.data.message
+                            : 'Hiba a feliratkozáskor. Kérjük, próbálja újra.';
+
+                        showNewsletterMessage($form, errorText, 'error', hasFormMessages);
+                    }
+                })
+                .fail(function() {
+                    showNewsletterMessage($form, 'Nem sikerült kapcsolódni a szerverhez. Kérjük, próbálja újra.', 'error', hasFormMessages);
+                })
+                .always(function() {
+                    $button.prop('disabled', false).text(originalButtonText);
+                });
         });
+    }
+
+    function showNewsletterMessage($form, message, type, useInlineMessages) {
+        if (useInlineMessages) {
+            const $messages = $form.next('.bsr-form-messages');
+            const $success = $messages.find('.bsr-success-message');
+            const $error = $messages.find('.bsr-error-message');
+
+            $messages.show();
+
+            if (type === 'success') {
+                $error.hide();
+                $success.text(message).show();
+                return;
+            }
+
+            $success.hide();
+            $error.find('.bsr-error-text').text(message);
+            $error.show();
+            return;
+        }
+
+        showNotification(message, type);
+    }
+
+    function getNewsletterSource($form) {
+        const explicit = ($form.data('source') || '').toString().trim();
+        if (explicit) {
+            return explicit;
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const utmSource = (params.get('utm_source') || '').trim();
+        return utmSource || 'website';
+    }
+
+    function getNewsletterCampaign($form) {
+        const explicit = ($form.data('campaign') || '').toString().trim();
+        if (explicit) {
+            return explicit;
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        return (params.get('utm_campaign') || '').trim();
     }
 
     function isValidEmail(email) {

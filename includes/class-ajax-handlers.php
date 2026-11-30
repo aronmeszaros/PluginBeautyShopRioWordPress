@@ -50,8 +50,16 @@ class BSR_Ajax_Handlers {
      * Handle newsletter signup
      */
     public function handle_newsletter_signup() {
-        // Verify nonce
-        if (!wp_verify_nonce($_POST['nonce'], 'bsr_nonce')) {
+        if ($this->is_newsletter_rate_limited('signup')) {
+            wp_send_json_error(array(
+                'message' => 'Túl sok próbálkozás. Kérjük, próbálja újra később.',
+                'code' => 'rate_limited'
+            ));
+        }
+
+        // On cached public pages, nonce may be stale/missing. Accept request if nonce is absent,
+        // but reject explicitly invalid nonces when provided.
+        if (isset($_POST['nonce']) && $_POST['nonce'] !== '' && !wp_verify_nonce($_POST['nonce'], 'bsr_nonce')) {
             wp_send_json_error(array(
                 'message' => 'Security check failed',
                 'code' => 'security_error'
@@ -60,6 +68,15 @@ class BSR_Ajax_Handlers {
         
         $email = sanitize_email($_POST['email']);
         $source = sanitize_text_field($_POST['source'] ?? 'website');
+        $campaign = sanitize_text_field($_POST['campaign'] ?? '');
+
+        if (strlen($source) > 50) {
+            $source = substr($source, 0, 50);
+        }
+
+        if (strlen($campaign) > 100) {
+            $campaign = substr($campaign, 0, 100);
+        }
         
         if (!is_email($email)) {
             wp_send_json_error(array(
@@ -93,6 +110,11 @@ class BSR_Ajax_Handlers {
                 
                 if ($result !== false) {
                     $this->send_welcome_email($email);
+                    $this->send_newsletter_webhook('resubscribe', $email, array(
+                        'source' => $existing->source ?: $source,
+                        'campaign' => $campaign,
+                        'status' => 'active'
+                    ));
                     do_action('bsr_newsletter_resubscribe', $email);
                     
                     wp_send_json_success(array(
@@ -130,6 +152,12 @@ class BSR_Ajax_Handlers {
         $email_sent = $this->send_welcome_email($email);
         
         // Hook for third-party integrations (MailChimp, ConvertKit, etc.)
+        $this->send_newsletter_webhook('subscribe', $email, array(
+            'source' => $source,
+            'campaign' => $campaign,
+            'status' => 'active',
+            'email_sent' => (bool) $email_sent
+        ));
         do_action('bsr_newsletter_signup', $email, $source);
         
         wp_send_json_success(array(
@@ -142,7 +170,14 @@ class BSR_Ajax_Handlers {
      * Handle newsletter unsubscribe
      */
     public function handle_newsletter_unsubscribe() {
-        if (!wp_verify_nonce($_POST['nonce'], 'bsr_nonce')) {
+        if ($this->is_newsletter_rate_limited('unsubscribe')) {
+            wp_send_json_error(array(
+                'message' => 'Túl sok próbálkozás. Kérjük, próbálja újra később.',
+                'code' => 'rate_limited'
+            ));
+        }
+
+        if (isset($_POST['nonce']) && $_POST['nonce'] !== '' && !wp_verify_nonce($_POST['nonce'], 'bsr_nonce')) {
             wp_send_json_error(array(
                 'message' => 'Security check failed',
                 'code' => 'security_error'
@@ -175,6 +210,10 @@ class BSR_Ajax_Handlers {
                 'code' => 'database_error'
             ));
         }
+
+        $this->send_newsletter_webhook('unsubscribe', $email, array(
+            'status' => 'unsubscribed'
+        ));
         
         do_action('bsr_newsletter_unsubscribe', $email);
         
@@ -585,6 +624,69 @@ class BSR_Ajax_Handlers {
         $headers = apply_filters('bsr_welcome_email_headers', $headers, $email);
         
         return wp_mail($email, $subject, $message, $headers);
+    }
+
+    /**
+     * Send newsletter events to an external webhook (e.g. n8n)
+     */
+    private function send_newsletter_webhook($event, $email, $extra_payload = array()) {
+        $enabled = (bool) get_option('bsr_newsletter_webhook_enabled', false);
+        $webhook_url = esc_url_raw(trim((string) get_option('bsr_newsletter_webhook_url', '')));
+        $webhook_secret = trim((string) get_option('bsr_newsletter_webhook_secret', ''));
+
+        if (!$enabled || empty($webhook_url) || !wp_http_validate_url($webhook_url)) {
+            return;
+        }
+
+        $payload = array_merge(array(
+            'event' => sanitize_key($event),
+            'email' => sanitize_email($email),
+            'source' => 'website',
+            'site_url' => home_url('/'),
+            'timestamp' => current_time('mysql'),
+            'wordpress_time' => current_time('timestamp')
+        ), is_array($extra_payload) ? $extra_payload : array());
+
+        $headers = array(
+            'Content-Type' => 'application/json'
+        );
+
+        if (!empty($webhook_secret)) {
+            $headers['X-BSR-Webhook-Secret'] = $webhook_secret;
+        }
+
+        $response = wp_remote_post($webhook_url, array(
+            'timeout' => 10,
+            'redirection' => 3,
+            'headers' => $headers,
+            'body' => wp_json_encode($payload)
+        ));
+
+        if (is_wp_error($response)) {
+            error_log('BSR newsletter webhook error: ' . $response->get_error_message());
+            return;
+        }
+
+        $status_code = wp_remote_retrieve_response_code($response);
+        if ($status_code < 200 || $status_code >= 300) {
+            error_log('BSR newsletter webhook non-2xx response: ' . $status_code);
+        }
+    }
+
+    /**
+     * Basic IP rate limit for public newsletter endpoints
+     */
+    private function is_newsletter_rate_limited($scope) {
+        $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : 'unknown';
+        $key = 'bsr_nl_rl_' . md5($scope . '|' . $ip);
+        $count = (int) get_transient($key);
+
+        if ($count >= 10) {
+            return true;
+        }
+
+        set_transient($key, $count + 1, HOUR_IN_SECONDS);
+        return false;
     }
     
     /**

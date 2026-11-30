@@ -22,12 +22,14 @@ class BSR_Newsletter_Form {
         $atts = shortcode_atts(array(
             'placeholder' => __('E-mail cím', 'beauty-shop-rio'),
             'button_text' => __('Küldés', 'beauty-shop-rio'),
-            'show_messages' => 'true'
+            'show_messages' => 'true',
+            'source' => get_option('bsr_newsletter_default_source', 'website'),
+            'campaign' => get_option('bsr_newsletter_default_campaign', '')
         ), $atts);
         
         ob_start();
         ?>
-        <form class="bsr-signup-form" data-bsr-newsletter-form>
+        <form class="bsr-signup-form" data-bsr-newsletter-form data-source="<?php echo esc_attr($atts['source']); ?>" data-campaign="<?php echo esc_attr($atts['campaign']); ?>">
             <input type="email" placeholder="<?php echo esc_attr($atts['placeholder']); ?>" class="bsr-email-input" required>
             <button type="submit" class="bsr-submit-btn"><?php echo esc_html($atts['button_text']); ?></button>
         </form>

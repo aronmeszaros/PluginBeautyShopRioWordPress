@@ -42,6 +42,13 @@
             if (this.elements.section.length === 0) {
                 return; // No categories section on this page
             }
+
+            // Elementor calls init once per widget; bind events only once,
+            // otherwise every Load More click fires one request per binding.
+            if (this.initialized) {
+                return;
+            }
+            this.initialized = true;
             
             this.elements.tabButtons = $('.bsr-tab-button');
             this.elements.brandsGrid = $('#bsr-brands-grid');
@@ -360,7 +367,7 @@
                         </div>
                         
                         <a href="${this.escapeHtml(category.link)}" class="bsr-card-button">
-                            K produktom
+                            ${this.escapeHtml((typeof bsr_categories !== 'undefined' && bsr_categories.button_text) || 'Katalógus megtekintése')}
                         </a>
                     </div>
                 </div>
@@ -421,7 +428,7 @@
                         </div>
                         
                         <a href="${this.escapeHtml(brand.link)}" class="bsr-card-button">
-                            K produktom
+                            ${this.escapeHtml((typeof bsr_categories !== 'undefined' && bsr_categories.button_text) || 'Katalógus megtekintése')}
                         </a>
                         
                         ${descriptionHtml}
