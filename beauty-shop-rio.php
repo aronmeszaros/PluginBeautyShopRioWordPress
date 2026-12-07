@@ -53,6 +53,7 @@ class BeautyShopRioMain {
         require_once BSR_PLUGIN_PATH . 'includes/class-assets-manager.php';
         require_once BSR_PLUGIN_PATH . 'includes/class-shortcodes.php';
         require_once BSR_PLUGIN_PATH . 'includes/class-ajax-handlers.php';
+        require_once BSR_PLUGIN_PATH . 'includes/class-brevo-integration.php';
         
         // Individual sections
         require_once BSR_PLUGIN_PATH . 'includes/sections/class-hero-section.php';

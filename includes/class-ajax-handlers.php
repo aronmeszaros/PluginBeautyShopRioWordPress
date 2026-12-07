@@ -118,7 +118,7 @@ class BSR_Ajax_Handlers {
                     do_action('bsr_newsletter_resubscribe', $email);
                     
                     wp_send_json_success(array(
-                        'message' => 'Sikeresen újra feliratkozott a hírlevélre!'
+                        'message' => apply_filters('bsr_newsletter_success_message', 'Sikeresen újra feliratkozott a hírlevélre!', $email)
                     ));
                 }
             } else {
@@ -161,7 +161,7 @@ class BSR_Ajax_Handlers {
         do_action('bsr_newsletter_signup', $email, $source);
         
         wp_send_json_success(array(
-            'message' => 'Sikeresen feliratkozott a hírlevélre!',
+            'message' => apply_filters('bsr_newsletter_success_message', 'Sikeresen feliratkozott a hírlevélre!', $email),
             'email_sent' => $email_sent
         ));
     }
@@ -611,6 +611,9 @@ class BSR_Ajax_Handlers {
      * Send welcome email to new subscriber
      */
     private function send_welcome_email($email) {
+        if (apply_filters('bsr_skip_welcome_email', false, $email)) {
+            return true;
+        }
         $subject = get_option('bsr_welcome_email_subject', 'Üdvözöljük a Beauty Shop Rio-ban!');
         $message = get_option('bsr_welcome_email_message', 
             'Köszönjük, hogy feliratkozott a hírlevélre. Információkat fog kapni az új termékekről és különleges ajánlatokról.'
